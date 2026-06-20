@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="section-header">
+    <h1>Reservas recibidas</h1>
+</section>
+
+{% if reservas %}
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Día</th>
+                    <th>Hora</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in reservas %}
+                    {% set perfil = clientes.get(r.get("cliente"), {}).get("perfil", {}) %}
+                    <tr>
+                        <td>{{ perfil.get("nombre") or r.get("cliente") }}</td>
+                        <td>{{ r.get("dia") }}</td>
+                        <td>{{ r.get("hora") }}</td>
+                        <td><span class="status">{{ r.get("estado") }}</span></td>
+                        <td>{{ r.get("fecha_creacion") }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p class="muted">Todavía no tienes reservas.</p>
+{% endif %}
+
+{% endblock %}

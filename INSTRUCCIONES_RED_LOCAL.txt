@@ -1,0 +1,24 @@
+INSTRUCCIONES RÁPIDAS PARA ABRIR EN OTROS DISPOSITIVOS
+
+1. Ejecuta el sistema:
+   python app.py
+
+2. En tu computadora abre:
+   http://127.0.0.1:5000
+
+3. Para compartir con otros en el mismo WiFi:
+   - Abre otra terminal.
+   - Escribe:
+     ipconfig
+
+4. Busca "Dirección IPv4".
+   Ejemplo:
+   192.168.1.25
+
+5. El link para los demás será:
+   http://192.168.1.25:5000
+
+6. Si no carga en otros dispositivos:
+   - Verifica que estén en el mismo WiFi.
+   - Acepta el permiso del Firewall de Windows.
+   - Revisa que Flask siga ejecutándose en la terminal.

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="section-header">
+    <h1>Panel del cliente</h1>
+    <p>Busca coaches, revisa horarios, reserva entrenamientos y califica la atención recibida.</p>
+</section>
+
+<div class="actions">
+    <a class="btn secondary" href="{{ url_for('perfil_cliente') }}">Editar mi perfil</a>
+    <a class="btn secondary" href="{{ url_for('mis_reservas_cliente') }}">Ver mis reservas</a>
+    <a class="btn secondary" href="{{ url_for('rutinas_cliente') }}">Ver mis rutinas</a>
+    <a class="btn secondary" href="{{ url_for('cambiar_password_cliente') }}">Cambiar contraseña</a>
+</div>
+
+<form class="search-box" method="GET">
+    <input type="text" name="busqueda" placeholder="Buscar por nombre, usuario o especialidad">
+    <input type="text" name="especialidad" placeholder="Filtrar por especialidad">
+    <select name="ordenar">
+        <option value="">Orden normal</option>
+        <option value="ranking">Mejor calificación</option>
+    </select>
+    <button class="btn primary" type="submit">Buscar</button>
+</form>
+
+{% if coaches %}
+    <div class="grid two">
+        {% for usuario, datos in coaches %}
+            {% set perfil = datos.get("perfil", {}) %}
+            {% set promedio = promedio_calificaciones(datos.get("calificaciones", [])) %}
+            <div class="card coach">
+                <h3>{{ perfil.get("nombre") or usuario }}</h3>
+                <p><strong>Usuario:</strong> {{ usuario }}</p>
+                <p><strong>Especialidad:</strong> {{ perfil.get("especialidad") or "Sin registrar" }}</p>
+                <p><strong>Experiencia:</strong> {{ perfil.get("experiencia") or "Sin registrar" }}</p>
+                <p><strong>Descripción:</strong> {{ perfil.get("descripcion") or "Sin descripción" }}</p>
+                <p><strong>Calificación:</strong> {{ "%.1f"|format(promedio) }}/5 {{ estrellas(promedio) }}</p>
+
+                <h4>Horario</h4>
+                <ul class="schedule-list">
+                    {% for dia in DIAS %}
+                        <li><strong>{{ dia }}:</strong> {{ datos.get("horario", {}).get(dia, "No disponible") }}</li>
+                    {% endfor %}
+                </ul>
+
+                <div class="actions">
+                    <a class="btn primary small" href="{{ url_for('reservar', coach=usuario) }}">Reservar</a>
+                </div>
+
+                <form class="rating-form" method="POST" action="{{ url_for('calificar', coach=usuario) }}">
+                    <h4>Calificar coach</h4>
+                    <select name="puntos" required>
+                        <option value="">Selecciona estrellas</option>
+                        <option value="1">1 estrella</option>
+                        <option value="2">2 estrellas</option>
+                        <option value="3">3 estrellas</option>
+                        <option value="4">4 estrellas</option>
+                        <option value="5">5 estrellas</option>
+                    </select>
+                    <textarea name="comentario" placeholder="Comentario opcional"></textarea>
+                    <button class="btn secondary small" type="submit">Enviar calificación</button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="muted">No hay coaches registrados o no se encontraron resultados.</p>
+{% endif %}
+
+{% endblock %}

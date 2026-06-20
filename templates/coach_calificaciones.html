@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="section-header">
+    <h1>Mis calificaciones</h1>
+</section>
+
+{% if calificaciones %}
+    <div class="grid two">
+        {% for c in calificaciones %}
+            <div class="card">
+                <h3>{{ c.get("puntos") }}/5 {{ estrellas(c.get("puntos", 0)) }}</h3>
+                <p><strong>Cliente:</strong> {{ c.get("cliente") }}</p>
+                <p><strong>Fecha:</strong> {{ c.get("fecha") }}</p>
+                <p>{{ c.get("comentario") or "Sin comentario" }}</p>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="muted">Todavía no tienes calificaciones.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-section">
+    <div class="form-card">
+        <h2>Crear cuenta de {{ tipo }}</h2>
+
+        <form method="POST">
+            <label>Nombre de usuario</label>
+            <input type="text" name="usuario" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password" required>
+
+            <label>Confirmar contraseña</label>
+            <input type="password" name="confirmar" required>
+
+            <button class="btn primary full" type="submit">Crear cuenta</button>
+        </form>
+
+        <p class="center">
+            ¿Ya tienes cuenta?
+            <a href="{{ url_for('login', tipo=tipo) }}">Inicia sesión aquí</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}

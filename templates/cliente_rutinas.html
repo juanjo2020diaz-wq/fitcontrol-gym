@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="section-header">
+    <h1>Mis rutinas</h1>
+    <p>Rutinas asignadas por tus coaches.</p>
+</section>
+
+{% if rutinas %}
+    <div class="grid two">
+        {% for rutina in rutinas %}
+            <div class="card">
+                <h3>{{ rutina.get("titulo") }}</h3>
+                <p><strong>Coach:</strong> {{ rutina.get("coach") }}</p>
+                <p><strong>Fecha:</strong> {{ rutina.get("fecha") }}</p>
+                <p>{{ rutina.get("descripcion") }}</p>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="muted">Todavía no tienes rutinas asignadas.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-section">
+    <div class="form-card large">
+        <h2>Actualizar horario de trabajo</h2>
+        <p class="muted">Escribe tu horario o marca “No disponible”.</p>
+
+        <form method="POST">
+            {% for dia in DIAS %}
+                <div class="day-row">
+                    <label>{{ dia }}</label>
+                    <input type="text" name="horario_{{ dia }}" value="{{ coach.get('horario', {}).get(dia, '') }}" placeholder="Ejemplo: 8:00 a.m. - 12:00 p.m.">
+                    <label class="check">
+                        <input type="checkbox" name="no_{{ dia }}"> No disponible
+                    </label>
+                </div>
+            {% endfor %}
+
+            <button class="btn primary full" type="submit">Guardar horario</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

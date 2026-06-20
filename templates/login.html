@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-section">
+    <div class="form-card">
+        <h2>Iniciar sesión como {{ tipo }}</h2>
+
+        {% if bloqueado %}
+            <p class="alert danger">Acceso bloqueado por superar los 3 intentos.</p>
+        {% else %}
+            <form method="POST">
+                <label>Nombre de usuario</label>
+                <input type="text" name="usuario" required>
+
+                <label>Contraseña</label>
+                <input type="password" name="password" required>
+
+                <button class="btn primary full" type="submit">Ingresar</button>
+            </form>
+        {% endif %}
+
+        {% if tipo != "admin" %}
+            <p class="center">
+                ¿No tienes cuenta?
+                <a href="{{ url_for('registro', tipo=tipo) }}">Regístrate</a>
+            </p>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

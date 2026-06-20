@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="section-header">
+    <h1>Asignar rutinas</h1>
+    <p>Selecciona un cliente y registra una rutina personalizada.</p>
+</section>
+
+<section class="form-section">
+    <div class="form-card large">
+        <form method="POST">
+            <label>Cliente</label>
+            <select name="cliente" required>
+                <option value="">Selecciona cliente</option>
+                {% for usuario, datos in clientes.items() %}
+                    <option value="{{ usuario }}">{{ datos.get("perfil", {}).get("nombre") or usuario }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Título de rutina</label>
+            <input type="text" name="titulo" placeholder="Ejemplo: Rutina de piernas" required>
+
+            <label>Descripción</label>
+            <textarea name="descripcion" placeholder="Describe ejercicios, series, repeticiones y descansos." required></textarea>
+
+            <button class="btn primary full" type="submit">Asignar rutina</button>
+        </form>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Rutinas asignadas</h2>
+
+    {% if rutinas %}
+        {% for cliente, lista in rutinas.items() %}
+            <div class="card">
+                <h3>Cliente: {{ clientes.get(cliente, {}).get("perfil", {}).get("nombre") or cliente }}</h3>
+                {% for rutina in lista %}
+                    <p><strong>{{ rutina.get("titulo") }}</strong> - {{ rutina.get("fecha") }}</p>
+                    <p>{{ rutina.get("descripcion") }}</p>
+                    <hr>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted">Todavía no has asignado rutinas.</p>
+    {% endif %}
+</section>
+
+{% endblock %}

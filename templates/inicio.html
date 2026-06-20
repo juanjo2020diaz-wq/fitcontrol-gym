@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <div>
+        <span class="badge">Sistema web funcional</span>
+        <h1>Gestión de gimnasio con clientes, coaches, reservas y calificaciones</h1>
+        <p>
+            Esta versión funciona con Flask. Puedes registrar usuarios, iniciar sesión, reservar clases,
+            calificar coaches, asignar rutinas y administrar pagos.
+        </p>
+
+        <div class="actions">
+            <a class="btn primary" href="{{ url_for('registro', tipo='cliente') }}">Crear cuenta cliente</a>
+            <a class="btn secondary" href="{{ url_for('registro', tipo='coach') }}">Crear cuenta coach</a>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <h3>Datos del sistema</h3>
+        <p><strong>Clientes registrados:</strong> {{ total_clientes }}</p>
+        <p><strong>Coaches registrados:</strong> {{ total_coaches }}</p>
+        <p><strong>Reservas activas:</strong> {{ total_reservas }}</p>
+        <hr>
+        <p><strong>Admin:</strong> admin</p>
+        <p><strong>Contraseña:</strong> admin123</p>
+    </div>
+</section>
+
+<section class="grid three">
+    <article class="card">
+        <h3>Clientes</h3>
+        <p>Buscan coaches, revisan horarios, hacen reservas, califican y consultan sus rutinas.</p>
+        <a class="btn small" href="{{ url_for('login', tipo='cliente') }}">Ingresar</a>
+    </article>
+
+    <article class="card">
+        <h3>Coaches</h3>
+        <p>Actualizan horarios, revisan reservas, ven calificaciones y asignan rutinas.</p>
+        <a class="btn small" href="{{ url_for('login', tipo='coach') }}">Ingresar</a>
+    </article>
+
+    <article class="card">
+        <h3>Administrador</h3>
+        <p>Controla clientes, coaches, reservas, pagos y eliminación de cuentas.</p>
+        <a class="btn small" href="{{ url_for('login', tipo='admin') }}">Ingresar</a>
+    </article>
+</section>
+
+<section class="section">
+    <h2>Top coaches</h2>
+
+    {% if ranking %}
+        <div class="grid three">
+            {% for usuario, datos in ranking %}
+                {% set promedio = promedio_calificaciones(datos.get("calificaciones", [])) %}
+                <div class="card">
+                    <h3>{{ datos.get("perfil", {}).get("nombre") or usuario }}</h3>
+                    <p><strong>Usuario:</strong> {{ usuario }}</p>
+                    <p><strong>Especialidad:</strong> {{ datos.get("perfil", {}).get("especialidad") or "Sin registrar" }}</p>
+                    <p><strong>Calificación:</strong> {{ "%.1f"|format(promedio) }}/5 {{ estrellas(promedio) }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">Aún no hay coaches registrados.</p>
+    {% endif %}
+</section>
+
+{% endblock %}

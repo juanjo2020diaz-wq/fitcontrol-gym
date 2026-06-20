@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="section-header">
+    <h1>Panel del coach</h1>
+    <p>Gestiona tu perfil, horario, reservas, calificaciones y rutinas.</p>
+</section>
+
+{% set promedio = promedio_calificaciones(datos.get("calificaciones", [])) %}
+
+<div class="grid three">
+    <div class="card">
+        <h3>Calificación promedio</h3>
+        <p class="big">{{ "%.1f"|format(promedio) }}/5</p>
+        <p>{{ estrellas(promedio) }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Reservas activas</h3>
+        <p class="big">{{ reservas|length }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Comentarios recibidos</h3>
+        <p class="big">{{ datos.get("calificaciones", [])|length }}</p>
+    </div>
+</div>
+
+<div class="actions">
+    <a class="btn secondary" href="{{ url_for('perfil_coach') }}">Editar perfil</a>
+    <a class="btn secondary" href="{{ url_for('horario_coach') }}">Actualizar horario</a>
+    <a class="btn secondary" href="{{ url_for('reservas_coach') }}">Ver reservas</a>
+    <a class="btn secondary" href="{{ url_for('calificaciones_coach') }}">Ver calificaciones</a>
+    <a class="btn secondary" href="{{ url_for('asignar_rutina') }}">Asignar rutinas</a>
+    <a class="btn secondary" href="{{ url_for('cambiar_password_coach') }}">Cambiar contraseña</a>
+</div>
+
+{% endblock %}

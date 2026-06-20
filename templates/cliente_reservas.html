@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="section-header">
+    <h1>Mis reservas</h1>
+    <p>Aquí puedes ver tus reservas y cancelar las que estén activas.</p>
+</section>
+
+{% if reservas %}
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Coach</th>
+                    <th>Día</th>
+                    <th>Hora</th>
+                    <th>Estado</th>
+                    <th>Fecha de creación</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in reservas %}
+                    <tr>
+                        <td>{{ coaches.get(r.get("coach"), {}).get("perfil", {}).get("nombre") or r.get("coach") }}</td>
+                        <td>{{ r.get("dia") }}</td>
+                        <td>{{ r.get("hora") }}</td>
+                        <td><span class="status">{{ r.get("estado") }}</span></td>
+                        <td>{{ r.get("fecha_creacion") }}</td>
+                        <td>
+                            {% if r.get("estado") == "Activa" %}
+                                <form method="POST" action="{{ url_for('cancelar_reserva', reserva_id=r.get('id')) }}">
+                                    <button class="btn danger small" type="submit">Cancelar</button>
+                                </form>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p class="muted">Todavía no tienes reservas.</p>
+{% endif %}
+
+{% endblock %}

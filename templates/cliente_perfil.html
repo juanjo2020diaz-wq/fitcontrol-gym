@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-section">
+    <div class="form-card large">
+        <h2>Mi perfil de cliente</h2>
+
+        {% set perfil = cliente.get("perfil", {}) %}
+
+        <form method="POST">
+            <label>Nombre completo</label>
+            <input type="text" name="nombre" value="{{ perfil.get('nombre', '') }}">
+
+            <label>Edad</label>
+            <input type="number" name="edad" value="{{ perfil.get('edad', '') }}">
+
+            <label>Peso</label>
+            <input type="text" name="peso" value="{{ perfil.get('peso', '') }}" placeholder="Ejemplo: 70 kg">
+
+            <label>Altura</label>
+            <input type="text" name="altura" value="{{ perfil.get('altura', '') }}" placeholder="Ejemplo: 1.70 m">
+
+            <label>Objetivo físico</label>
+            <textarea name="objetivo" placeholder="Ejemplo: ganar masa muscular">{{ perfil.get('objetivo', '') }}</textarea>
+
+            <label>Membresía</label>
+            <select name="membresia">
+                {% for m in MEMBRESIAS %}
+                    <option value="{{ m }}" {% if perfil.get("membresia") == m %}selected{% endif %}>{{ m }}</option>
+                {% endfor %}
+            </select>
+
+            <p><strong>Estado de pago:</strong> {{ perfil.get("pago", "Pendiente") }}</p>
+
+            <button class="btn primary full" type="submit">Guardar cambios</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

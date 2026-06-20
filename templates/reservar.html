@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-section">
+    <div class="form-card large">
+        <h2>Reservar con {{ datos.get("perfil", {}).get("nombre") or coach }}</h2>
+
+        <h3>Horario del coach</h3>
+        <ul class="schedule-list">
+            {% for dia in DIAS %}
+                <li><strong>{{ dia }}:</strong> {{ datos.get("horario", {}).get(dia, "No disponible") }}</li>
+            {% endfor %}
+        </ul>
+
+        <form method="POST">
+            <label>Día</label>
+            <select name="dia" required>
+                <option value="">Selecciona un día</option>
+                {% for dia in DIAS %}
+                    <option value="{{ dia }}">{{ dia }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Hora</label>
+            <input type="text" name="hora" placeholder="Ejemplo: 8:00 a.m." required>
+
+            <button class="btn primary full" type="submit">Confirmar reserva</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

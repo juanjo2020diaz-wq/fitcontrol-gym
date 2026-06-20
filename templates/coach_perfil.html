@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="form-section">
+    <div class="form-card large">
+        <h2>Mi perfil de coach</h2>
+
+        {% set perfil = coach.get("perfil", {}) %}
+
+        <form method="POST">
+            <label>Nombre completo</label>
+            <input type="text" name="nombre" value="{{ perfil.get('nombre', '') }}">
+
+            <label>Edad</label>
+            <input type="number" name="edad" value="{{ perfil.get('edad', '') }}">
+
+            <label>Especialidad</label>
+            <input type="text" name="especialidad" value="{{ perfil.get('especialidad', '') }}" placeholder="Ejemplo: Musculación">
+
+            <label>Años de experiencia</label>
+            <input type="text" name="experiencia" value="{{ perfil.get('experiencia', '') }}" placeholder="Ejemplo: 3 años">
+
+            <label>Descripción</label>
+            <textarea name="descripcion">{{ perfil.get('descripcion', '') }}</textarea>
+
+            <button class="btn primary full" type="submit">Guardar cambios</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

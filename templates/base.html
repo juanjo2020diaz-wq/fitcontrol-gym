@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title or "FitControl Gym" }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="brand" href="{{ url_for('inicio') }}">FitControl Gym</a>
+
+    <div class="nav-links">
+        {% if session.get("tipo") == "cliente" %}
+            <a href="{{ url_for('panel_cliente') }}">Panel cliente</a>
+            <a href="{{ url_for('mis_reservas_cliente') }}">Mis reservas</a>
+            <a href="{{ url_for('rutinas_cliente') }}">Mis rutinas</a>
+            <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+        {% elif session.get("tipo") == "coach" %}
+            <a href="{{ url_for('panel_coach') }}">Panel coach</a>
+            <a href="{{ url_for('horario_coach') }}">Horario</a>
+            <a href="{{ url_for('reservas_coach') }}">Reservas</a>
+            <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+        {% elif session.get("tipo") == "admin" %}
+            <a href="{{ url_for('panel_admin') }}">Panel admin</a>
+            <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+        {% else %}
+            <a href="{{ url_for('login', tipo='cliente') }}">Cliente</a>
+            <a href="{{ url_for('login', tipo='coach') }}">Coach</a>
+            <a href="{{ url_for('login', tipo='admin') }}">Admin</a>
+        {% endif %}
+    </div>
+</nav>
+
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="messages">
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>FitControl Gym | Sistema funcional con Flask, Python y JSON</p>
+</footer>
+
+</body>
+</html>
